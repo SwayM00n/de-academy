@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#6b2a63">
+<meta name="theme-color" content="#09090b">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="claude:search" content="A self-paced study app for moving from QA into data engineering. Each day has a lesson, recall drills, multiple choice and hands-on SQL or Python labs graded in the page, with spaced daily review. Includes an AI tutor, a Python scratchpad and progress that syncs across devices. Similar to a course platform or flashcard trainer.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: single centered study column; progress header, one recall card, mastery grid below */
 :root{
@@ -525,12 +525,224 @@ details.wk summary b{color:var(--c,var(--fg));font-weight:800}
  .dayrow .mini,.steprow .mini{grid-column:2}
  .dayrow .dn{grid-row:1/4;white-space:nowrap}.steprow .num{grid-row:1/4}
  .tutor-fab{padding:9px 14px;font-size:14px}}
+
+/* ================= MODERN THEME (Dec 15, 2026) =================
+   Loaded last, on top of theme.css. Geist type, hairline surfaces, glass header,
+   indigo accent, slimmer metro line. Light and dark follow the system unless the
+   header toggle sets data-theme. */
+:root{color-scheme:light;
+  --red:#f2555a;--amber:#f5a524;--blue:#4f7dff;--green:#17b26a;--violet:#9b8afb;
+  --bg:#f6f6f8;--surface:#ffffff;--surface-2:#f1f1f4;--fg:#0b0b10;--muted:#636674;--line:#e6e6ec;--line-2:#d9d9e1;
+  --accent:#1f5fd6;--accent-2:#1f5fd6;--accent-soft:#e9f0fd;--accent-fg:#ffffff;
+  --good:#0f9d63;--good-soft:#e3f6ed;--bad:#e2474d;--bad-soft:#fdeceb;--half:#b7790a;
+  --display:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --band:#09090c;--band-fg:#f4f4f6;--band-mute:#8d8d9b;
+  --term:#0c0c10;--term-fg:#e9e9ef;--prompt:#f5a524;
+  --ring:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);
+  --shadow:0 1px 2px rgba(16,16,24,.04),0 8px 28px -12px rgba(16,16,24,.12);
+  --r-lg:20px;--r-md:14px;--r-sm:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#09090b;--surface:#111115;--surface-2:#17171c;--fg:#ececf1;--muted:#9696a3;--line:#22222a;--line-2:#2e2e38;
+  --accent:#6ea0ff;--accent-2:#6ea0ff;--accent-soft:#14213a;--accent-fg:#08101f;
+  --good:#3ccf8e;--good-soft:#0f2a1f;--bad:#ff6b70;--bad-soft:#341517;--half:#f5c150;
+  --band:#09090b;--shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 32px -16px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#09090b;--surface:#111115;--surface-2:#17171c;--fg:#ececf1;--muted:#9696a3;--line:#22222a;--line-2:#2e2e38;
+  --accent:#6ea0ff;--accent-2:#6ea0ff;--accent-soft:#14213a;--accent-fg:#08101f;
+  --good:#3ccf8e;--good-soft:#0f2a1f;--bad:#ff6b70;--bad-soft:#341517;--half:#f5c150;
+  --band:#09090b;--shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 32px -16px rgba(0,0,0,.6)}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15.5px/1.6 var(--body);font-feature-settings:"ss01","cv11";letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.wrap{max-width:1000px;gap:18px;padding-bottom:96px}
+h1,h2,h3,.q,.pct,.lh{font-family:var(--display);letter-spacing:-.025em}
+:focus-visible{outline:none;box-shadow:var(--ring)!important}
+
+/* ---------- header: glass band, sticky nav row ---------- */
+.topbar{position:relative;z-index:2;margin-inline:calc(50% - 50vw);padding:16px max(16px,calc(50vw - 500px)) 0;
+  background:var(--band);
+  border-bottom:1px solid rgba(255,255,255,.07);color:var(--band-fg)}
+.tb-in{gap:12px 20px;padding-bottom:14px}
+.brand{gap:12px}
+.logo{width:34px;height:34px;border:0;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;background:var(--blue);position:relative}
+.logo::after{content:"";position:absolute;inset:10px 8px;border-radius:3px;border:2.5px solid #fff;border-top-width:0;border-bottom-width:0;opacity:.95}
+.topbar .eyebrow{color:var(--band-mute);font:500 13px/1 var(--body);margin-bottom:5px}
+.topbar h1{font-weight:650;font-size:clamp(20px,2.6vw,24px);letter-spacing:-.03em;line-height:1.1}
+.nav{gap:2px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:3px;border-radius:12px}
+.nav button{border:0;border-radius:9px;font-weight:500;font-size:13.5px;padding:7px 13px;min-height:34px;color:#b4b4c2;transition:background .15s,color .15s}
+.nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav button.on{background:rgba(255,255,255,.95);color:#0b0b10;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.badge{background:var(--red);font-weight:600;font-size:11px;min-width:18px;height:18px;border-radius:9px}
+.themebtn{flex:none;min-height:34px;width:34px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#d8d8e2;display:grid;place-items:center;font-size:15px}
+.themebtn:hover{background:rgba(255,255,255,.12);color:#fff}
+.tb-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* metro line, slimmer */
+.metro{margin-top:4px;padding:26px 0 54px;border-top:1px solid rgba(255,255,255,.06)}
+.mst{height:12px}
+.mst::before{height:4px;border-radius:2px;opacity:.95}
+.mst.gap::before{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 10px)}
+.dot{width:10px;height:10px;border-width:2px;background:var(--band)}
+.mst.done .dot{border-color:var(--band)}
+.mst.gate .dot{width:16px;height:16px;border-radius:5px;transform:rotate(45deg);background:var(--band);border:2px solid #fff;box-shadow:none}
+.mst.gate.done .dot{background:var(--c);border-color:var(--c)}
+.mst.now .dot{width:18px;height:18px;border-width:4px;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 8%,transparent)}}
+.mlab{font-size:11.5px;font-weight:600;letter-spacing:.01em}
+.mlab.top{bottom:calc(100% + 9px)}
+.mlab.bot{color:var(--band-mute);font-weight:500}
+.mlab.here{top:calc(100% + 30px);font:600 11px/1 var(--body);padding:5px 9px;border-radius:7px;box-shadow:0 4px 14px -4px var(--c)}
+
+/* ---------- surfaces ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;gap:14px;box-shadow:var(--shadow)}
+.panel h2{font-weight:650;font-size:clamp(24px,2.8vw,30px);line-height:1.15;letter-spacing:-.035em;margin:0}
+.panel h3{font-weight:600;letter-spacing:-.02em}
+.eyebrow,.lk{font:600 13px/1.35 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.panel>.eyebrow:first-child{color:var(--accent)}
+.intro,.why{color:var(--muted)}
+.card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)}
+.q{font-weight:600;font-size:clamp(19px,2.2vw,22px);line-height:1.35;letter-spacing:-.02em}
+.tag{font:600 12.5px/1 var(--body);padding:5px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:3px}
+
+/* ---------- controls ---------- */
+button{font:500 14.5px var(--body);border-radius:11px;min-height:42px;padding:9px 16px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);transition:background .15s,border-color .15s,transform .08s,box-shadow .15s;cursor:pointer}
+button:hover:not(:disabled){border-color:color-mix(in srgb,var(--fg) 25%,var(--line-2));background:var(--surface-2)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+button.primary:hover:not(:disabled){filter:brightness(1.07);background:var(--accent);border-color:var(--accent)}
+button.good{background:var(--good);border-color:var(--good);color:#fff}
+button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+button.link{background:none;border:0;min-height:0;padding:4px 2px;color:var(--muted);font-weight:500}
+button.link:hover:not(:disabled){background:none;color:var(--fg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{font-family:inherit;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
+.self{border-radius:12px;border:1px solid var(--line-2);background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.self:focus{border-color:var(--accent);box-shadow:var(--ring)}
+
+/* progress */
+.bar{height:6px;border-radius:3px;background:var(--surface-2);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden}
+.bar>span{background:var(--accent);border-radius:3px}
+.pct{font-weight:650;color:var(--fg);font-variant-numeric:tabular-nums}
+.mini{height:4px!important;border-radius:2px;background:var(--surface-2)!important}
+.mini span{background:var(--accent)!important}
+.done .mini span,.dayrow.done .mini span{background:var(--good)!important}
+
+/* feedback */
+.fb{border-radius:12px;border:1px solid var(--line);background:var(--surface-2);padding:14px 16px}
+.fb.ok{border-color:color-mix(in srgb,var(--good) 40%,var(--line));border-left:1px solid color-mix(in srgb,var(--good) 40%,var(--line));background:var(--good-soft)}
+.fb.no{border-color:color-mix(in srgb,var(--bad) 40%,var(--line));border-left:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));background:var(--bad-soft)}
+.fb strong{font-weight:650}
+.opt{border-radius:12px;padding:13px 15px;background:var(--surface);border:1px solid var(--line-2)}
+.opt .k{font-family:"JetBrains Mono",var(--mono);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-size:11.5px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.chip{border-radius:8px}
+.chip.good{background:var(--good);border-color:var(--good);color:#fff;font-weight:600}
+.hintbox{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:12px}
+.daydone{background:var(--good-soft);border:1px solid color-mix(in srgb,var(--good) 35%,transparent);border-radius:16px}
+
+/* ---------- Today: the plan as a timeline ---------- */
+.today li{padding:16px 0 16px 44px}
+.today li::before{left:13px;width:2px;background:linear-gradient(var(--line-2),var(--line-2))}
+.today li::after{left:6px;width:16px;height:16px;border:2px solid var(--accent);background:var(--surface);box-shadow:0 0 0 4px var(--surface)}
+.today li.doneitem::after{background:var(--good);border-color:var(--good)}
+.today li b{font-size:16.5px;font-weight:600;letter-spacing:-.015em}
+.today li:nth-child(2) b{font-size:clamp(19px,2.4vw,22px);font-weight:650}
+.today li:nth-child(2)::after{width:18px;height:18px;left:5px;background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--surface),0 0 0 8px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+/* ---------- day steps ---------- */
+.steps2 li::before{left:29px;width:2px;background:var(--line-2)}
+.steps2 li:has(.done)::before{background:var(--good)}
+.steprow{border-radius:14px;padding:12px 14px;transition:background .15s}
+.steprow:hover:not(:disabled){background:var(--surface-2)}
+.steprow .num{width:32px;height:32px;border:1.5px solid var(--line-2);border-radius:10px;font:600 13.5px var(--body);background:var(--surface)}
+.steprow.open .num{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.steprow.done .num{background:var(--good);border-color:var(--good);color:#fff}
+.steprow .dt b{font-size:16px;font-weight:600;letter-spacing:-.015em}
+.secnav button,.sec{border-radius:10px}
+.sec.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- week rows and course map ---------- */
+.days{gap:8px}
+.dayrow{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:13px 16px 13px 20px;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.dayrow{padding-left:34px}
+.dayrow::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--c,var(--line-2))}
+.dayrow:hover:not(:disabled){border-color:var(--line-2);background:var(--surface);transform:translateY(-1px);box-shadow:var(--shadow)}
+.dayrow .dn{min-width:58px;font:600 13px var(--body)}
+.dayrow.done::before{background:var(--good)}
+.dayrow .dt b{font-weight:600;letter-spacing:-.015em}
+details.wk,.wk.soon{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:13px 16px;position:relative}
+.wk.soon{border-style:dashed}
+details.wk,.wk.soon{padding-left:34px}
+details.wk::before,.wk.soon::before{content:"";position:absolute;left:14px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--line-2))}
+details.wk summary{cursor:pointer;list-style:none}
+details.wk summary::-webkit-details-marker{display:none}
+details.wk summary b{font-weight:600}
+details.wk[open]{background:var(--surface-2)}
+
+/* ---------- tables, kpis, code ---------- */
+table{border-collapse:collapse;width:100%}
+th{font:600 12.5px var(--body);color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px}
+.kpi,.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
+.kpi b,.stat b{font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+pre.sqlcode,.pcode{border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.sqlbox,.editor,.edt{background:var(--term)!important;border-radius:14px}
+.sqlbox{border:1px solid #23232c;padding:10px 14px 12px}
+.sqlbox:focus-within,.editor:focus-within,.shell:focus-within{box-shadow:0 0 0 1px var(--accent),var(--ring)}
+.sqlhd{color:var(--prompt)}
+.edhd{background:#15151b;border-bottom:1px solid #23232c}
+.shell{background:var(--term);border:1px solid #23232c;border-radius:14px}
+.sqlres{border-radius:12px}
+.sqlres th{color:var(--muted);background:var(--surface-2)}
+.objs code,.brief code,.hintbox code,.tlist .cols code,.cmds li code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px}
+
+/* ---------- tutor and toasts ---------- */
+.tutor-fab{background:var(--accent);border:0;border-radius:14px;color:var(--accent-fg);font-weight:600;font-size:14px;padding:11px 16px;box-shadow:0 10px 28px -10px rgba(0,0,0,.45)}
+.tutor-panel{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.toast{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-weight:500}
+.toast::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:8px;vertical-align:1px}
+
+/* entrance motion */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#view>*{animation:rise .32s cubic-bezier(.2,.7,.2,1) both}
+#view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}
+
+@media (max-width:640px){
+ .topbar{padding-top:12px}
+ .tb-right{width:100%;flex-wrap:nowrap}
+ .tb-right .nav{flex:1;min-width:0}
+ .tb-in{padding-bottom:12px}
+ .panel{padding:20px 18px;border-radius:18px}
+ .metro{padding:22px 0 36px}
+ .mlab.here{top:calc(100% + 9px)}
+ .nav button{padding:7px 11px}
+ .today li{padding-left:38px}
+}
+
+/* fixes: lesson mastery meter shares the .mlab class with the metro labels */
+.mastery .mlab{position:static;transform:none;white-space:normal;font:600 12.5px var(--body);color:var(--muted)}
+.mastery .mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pip{background:var(--line-2)}.pip.on{background:var(--good)}
+/* inputs that live on dark terminal surfaces stay borderless */
+.term input,.shell input,.sqlin,.edt,.tutin textarea,.tutin input{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0}
+.term{border-radius:12px;background:var(--term);border:1px solid #23232c}
+.term:focus-within{box-shadow:0 0 0 1px var(--accent),var(--ring)}
+/* header buttons keep their own hover (beat the generic button hover) */
+.topbar .nav button:hover:not(:disabled){color:#fff;background:rgba(255,255,255,.07);border-color:transparent}
+.topbar .nav button.on,.topbar .nav button.on:hover:not(:disabled){background:rgba(255,255,255,.95);color:#0b0b10}
+.topbar .themebtn:hover:not(:disabled){background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.16)}
 </style>
 <div class="wrap">
   <header class="topbar">
     <div class="tb-in">
       <div class="brand"><span class="logo" aria-hidden="true"></span><div><div class="eyebrow">Data engineer · 24-week plan</div><h1>Data Engineer Academy</h1></div></div>
-      <nav class="nav" aria-label="Sections"><button type="button" data-go="home">Today</button><button type="button" data-go="review" id="navRev">Daily review</button><button type="button" data-go="progress">Progress</button><button type="button" data-go="course">Course map</button><button type="button" data-go="python">Python lab</button></nav>
+      <div class="tb-right"><nav class="nav" aria-label="Sections"><button type="button" data-go="home">Today</button><button type="button" data-go="review" id="navRev">Daily review</button><button type="button" data-go="progress">Progress</button><button type="button" data-go="course">Course map</button><button type="button" data-go="python">Python lab</button></nav></div>
     </div>
     <div class="metro" id="metro" role="img" aria-label="Course progress"></div>
   </header>
@@ -2984,11 +3196,11 @@ const SEC=[["Records every API call in your account: who did what, when",["cloud
 const BILL=[["Estimate the cost of an architecture before you build it",["pricing calculator","aws pricing calculator"],"AWS Pricing Calculator"],["Visualize and analyze past spending and forecast",["cost explorer","aws cost explorer"],"AWS Cost Explorer"],
  ["Alert me when spending goes over $50 this month",["budgets","aws budgets"],"AWS Budgets"],["Most detailed billing data, delivered to S3",["cost and usage report","cur","aws cost and usage report"],"AWS Cost and Usage Report"],
  ["Recommendations on cost, security, performance and limits",["trusted advisor","aws trusted advisor"],"AWS Trusted Advisor"],["One bill for many accounts, with combined volume discounts",["consolidated billing","organizations","aws organizations"],"Consolidated billing (AWS Organizations)"]];
-const SUP=[["Lowest-cost plan with 24/7 tech support by phone and chat for production workloads",["business"]],["Plan that includes a designated Technical Account Manager (TAM)",["enterprise"]],["Plan for testing and development with business-hours email support",["developer"]],["Free plan: billing support, documentation, limited Trusted Advisor checks",["basic"]]];
+const SUP=[["Lowest-cost paid plan with 24/7 access to AWS engineers by phone and chat, plus AI-powered help",["business support+","business support plus","business+","business plus","business support","business"]],["Lowest-cost plan that includes a designated Technical Account Manager (TAM)",["enterprise","enterprise support"]],["Top plan for mission-critical workloads: 5-minute critical response and a global team of designated experts",["unified operations","unified ops","aws unified operations"]],["Free plan every account gets: billing and account help, documentation, core Trusted Advisor checks",["basic","basic support"]]];
 const CARDS=[
  {id:"secsvc",t:"val",why:"Security and compliance is 30% of the exam. Most questions are 'which service does X'.",gen:()=>{const s=pick(SEC);return{q:`Which service: ${s[0]}?`,a:s[1],explain:`<code>${s[2]}</code>.`}},rv:()=>{const s=pick(SEC);return{q:`The audit team asks for something that ${s[0].toLowerCase()}. Service?`,a:s[1]}}},
  {id:"billsvc",t:"val",why:"Calculator = before. Cost Explorer = past and forecast. Budgets = alerts. CUR = raw detail.",gen:()=>{const s=pick(BILL);return{q:`Which tool: ${s[0]}?`,a:s[1],explain:`<code>${s[2]}</code>.`}},rv:()=>{const s=pick(BILL);return{q:`Finance wants to "${s[0].toLowerCase()}". Which AWS tool?`,a:s[1]}}},
- {id:"support",t:"val",why:"Basic (free) → Developer → Business (24/7 phone, production) → Enterprise On-Ramp → Enterprise (TAM).",gen:()=>{const s=pick(SUP);return{q:`Support plan: ${s[0]}?`,a:s[1]}},rv:()=>{const s=pick(SUP);return{q:`Which AWS Support plan fits: ${s[0].toLowerCase()}?`,a:s[1]}}},
+ {id:"support",t:"val",why:"Since Jan 1, 2027: Basic (free) → Business Support+ (24/7, AI help, $29/month minimum) → Enterprise (designated TAM) → Unified Operations (mission critical). Developer, Business (classic) and Enterprise On-Ramp were retired; older practice questions may still use those names.",gen:()=>{const s=pick(SUP);return{q:`Support plan: ${s[0]}?`,a:s[1]}},rv:()=>{const s=pick(SUP);return{q:`Which AWS Support plan fits: ${s[0].toLowerCase()}?`,a:s[1]}}},
  {id:"iamthing",t:"val",why:"User = a person or app with long-term credentials. Group = set of users. Role = temporary permissions to assume. Policy = JSON document of permissions.",gen:()=>pick([{q:"An EC2 instance needs to read S3 without stored access keys. What do you attach?",a:["role","iam role","an iam role","instance role"]},{q:"A JSON document that lists allowed or denied actions?",a:["policy","iam policy","a policy"]},{q:"Give 12 analysts the same permissions at once. Put them in an IAM ___.",a:["group","iam group"]}]),
   rv:()=>pick([{q:"A Lambda function needs DynamoDB access. What IAM identity does it assume?",a:["role","iam role","execution role"]},{q:"Permissions are written in an IAM ___ (a JSON document).",a:["policy"]}])},
  {id:"least",t:"val",why:"Grant only the permissions needed to do the task.",gen:()=>({q:"Security principle: grant only the permissions needed, nothing more. Name it.",a:["least privilege","principle of least privilege","least-privilege"]}),rv:()=>({q:"An analyst only needs to read one bucket, so you don't give AdministratorAccess. What principle?",a:["least privilege","principle of least privilege"]})},
@@ -3017,8 +3229,10 @@ const MCQ=[
  {id:"b-budgets",gen:()=>({q:"Get an email when your study account's spend passes $20?",right:"AWS Budgets",wrong:["AWS Cost Explorer","Amazon CloudWatch Logs","AWS Config"],why:"Budgets alerts on cost or usage thresholds. Set one up on day one of any AWS account."})},
  {id:"b-consol",gen:()=>({q:"What does consolidated billing provide?",right:"One bill for multiple accounts and shared volume discounts",wrong:["Free support","Automatic Reserved Instances","Lower prices in every Region"],why:"Part of AWS Organizations."})},
  {id:"b-ta",gen:()=>({q:"Which service gives recommendations like idle resources and open security groups?",right:"AWS Trusted Advisor",wrong:["AWS Artifact","AWS Shield","AWS Pricing Calculator"],why:"Checks across cost, security, performance, fault tolerance and service limits."})},
- {id:"b-tam",gen:()=>({q:"Which support plan includes a designated Technical Account Manager?",right:"Enterprise",wrong:["Business","Developer","Basic"],why:"Enterprise On-Ramp gives a pool of TAMs; Enterprise a designated one."})},
- {id:"b-business",gen:()=>({q:"Cheapest plan with 24/7 phone support for production issues?",right:"Business",wrong:["Developer","Basic","Enterprise"],why:"Developer is business-hours email only."})},
+ {id:"b-tam",gen:()=>({q:"Which is the lowest-cost support plan that includes a designated Technical Account Manager?",right:"Enterprise Support",wrong:["Business Support+","Basic","Developer"],why:"Enterprise is the first tier with a designated TAM (Unified Operations has one too, at a higher price). In older questions, Enterprise On-Ramp offered a pool of TAMs, not a designated one."})},
+ {id:"b-business",gen:()=>({q:"Cheapest plan with 24/7 phone and chat access to AWS engineers for production issues?",right:"Business Support+",wrong:["Basic","Enterprise Support","Unified Operations"],why:"Business Support+ replaced Developer and Business on Jan 1, 2027. If an older question lists Business (classic) and Developer, the answer is Business: Developer was business-hours email only."})},
+ {id:"b-retired",gen:()=>({q:"Which support plan does AWS no longer offer to new commercial customers as of January 1, 2027?",right:"Developer",wrong:["Basic","Enterprise Support","Business Support+"],why:"Developer, Business (classic) and Enterprise On-Ramp ended Jan 1, 2027 (they remain only in GovCloud). Basic is still free for everyone."})},
+ {id:"b-freeplan",gen:()=>({q:"A new AWS account picks the Free plan at sign-up. What is true?",right:"No charges; it ends after 6 months or when the credits run out, whichever comes first",wrong:["12 months of free usage limits on every service","Unlimited free usage of any service for one year","It charges a card automatically when credits run out"],why:"Accounts opened on or after July 15, 2025 get $100 in credits (up to $200 by completing activities) and choose a Free or Paid plan. The old 12-month Free Tier applies only to older accounts. Always Free offers (like Lambda's monthly free requests) still exist."})},
  {id:"b-free",gen:()=>({q:"Which is generally free?",right:"Data transfer into AWS",wrong:["Data transfer out to the internet","EBS storage","NAT gateway hours"],why:"Inbound data transfer is free; outbound is charged."})},
  {id:"b-market",gen:()=>({q:"Where do you buy third-party software (like a data quality tool) that runs on AWS?",right:"AWS Marketplace",wrong:["AWS Artifact","AWS Partner Network","AWS Organizations"],why:"Marketplace is a catalog of third-party software, billed through AWS."})}
 ];
@@ -3061,12 +3275,12 @@ const LESSON={title:"Cloud Practitioner 3: security, compliance, billing and sup
    when:["Encrypting the data lake.","Keeping the warehouse password out of code.","Regulator asks for SOC reports."],why:"Mortgage data is regulated. You'll be expected to know these by name in interviews at banks and lenders.",
    ex:[{case:"Find SSNs accidentally dumped into a bucket.",answer:"Macie.",note:""}],mistakes:["Shield vs WAF: Shield = DDoS; WAF = request filtering rules."],
    practice:[{q:"Service that stores and rotates database passwords?",val:["secrets manager","aws secrets manager"],hint:"Secrets..."},{q:"Where do you download AWS's compliance reports?",val:["artifact","aws artifact"],hint:"Like an artifact of proof."}]},
-  {h:"Billing, pricing and support",what:"Tools: <b>Pricing Calculator</b> (estimate before), <b>Cost Explorer</b> (analyze and forecast), <b>Budgets</b> (alerts), <b>Cost and Usage Report</b> (detailed data). <b>Consolidated billing</b> via Organizations. Pay-as-you-go, save when you commit (Reserved/Savings Plans), pay less per unit at volume. Data in is free, data out is charged. Support plans: Basic (free), Developer, Business (24/7 phone), Enterprise On-Ramp, Enterprise (designated TAM). <b>Marketplace</b>: third-party software.",
+  {h:"Billing, pricing and support",what:"Tools: <b>Pricing Calculator</b> (estimate before), <b>Cost Explorer</b> (analyze and forecast), <b>Budgets</b> (alerts), <b>Cost and Usage Report</b> (detailed data). <b>Consolidated billing</b> via Organizations. Pay-as-you-go, save when you commit (Reserved/Savings Plans), pay less per unit at volume. Data in is free, data out is charged. <b>Free Tier</b> (accounts opened since July 15, 2025): $100 in credits plus up to $100 more for trying services, and a choice of Free plan (no charges, ends after 6 months or when credits run out) or Paid plan. <b>Support plans</b> (from Jan 1, 2027): Basic (free), Business Support+ (24/7 engineers plus AI help), Enterprise (designated TAM), Unified Operations (mission critical). Developer, Business and Enterprise On-Ramp were retired, so older practice questions may still show them. <b>Marketplace</b>: third-party software.",
    when:["Estimating a new pipeline.","Explaining a bill spike.","Picking a support plan."],why:"Cost awareness is part of the job: warehouses and clusters left running are a classic data team expense.",
    ex:[{case:"Get emailed if monthly spend passes $20.",answer:"AWS Budgets.",note:"Do this on your own account first."}],mistakes:["Pricing Calculator vs Cost Explorer: future vs past."],
-   practice:[{q:"Tool to alert when spend passes a threshold?",val:["budgets","aws budgets"],hint:"Budget..."},{q:"Support plan with a designated TAM?",val:["enterprise"],hint:"The top tier."}]}
+   practice:[{q:"Tool to alert when spend passes a threshold?",val:["budgets","aws budgets"],hint:"Budget..."},{q:"Lowest-cost support plan with a designated TAM?",val:["enterprise","enterprise support"],hint:"Between Business Support+ and Unified Operations."}]}
  ],
- cheat:[["User · Group · Role · Policy","person · set of users · temporary identity · JSON permissions"],["Least privilege · MFA · no root","identity basics"],["Organizations + SCPs","guardrails across accounts"],["CloudTrail / CloudWatch / Config","who did it / how it runs / is it configured right"],["GuardDuty · Inspector · Macie","threats · vulnerabilities · PII in S3"],["KMS · Secrets Manager","keys · passwords"],["Shield · WAF","DDoS · web request filtering"],["Artifact","AWS compliance reports"],["Calculator · Cost Explorer · Budgets · CUR","estimate · analyze · alert · raw detail"],["Basic · Developer · Business · Ent. On-Ramp · Enterprise","support plans (Business = 24/7 phone, Enterprise = TAM)"]]};
+ cheat:[["User · Group · Role · Policy","person · set of users · temporary identity · JSON permissions"],["Least privilege · MFA · no root","identity basics"],["Organizations + SCPs","guardrails across accounts"],["CloudTrail / CloudWatch / Config","who did it / how it runs / is it configured right"],["GuardDuty · Inspector · Macie","threats · vulnerabilities · PII in S3"],["KMS · Secrets Manager","keys · passwords"],["Shield · WAF","DDoS · web request filtering"],["Artifact","AWS compliance reports"],["Calculator · Cost Explorer · Budgets · CUR","estimate · analyze · alert · raw detail"],["Basic · Business Support+ · Enterprise · Unified Operations","support plans from Jan 2027 (Business Support+ = 24/7, Enterprise = TAM)"],["Free plan · Paid plan","new accounts: up to $200 credits, Free plan ends at 6 months or $0 credits"]]};
 const LCARDS=[["iamthing","least"],["secsvc"],["secsvc"],["billsvc","support"]];
 
 const _S=typeof SCEN==='undefined'?[]:SCEN,_M=typeof MCQ==='undefined'?[]:MCQ,_C=typeof CARDS==='undefined'?[]:CARDS,_B=typeof BASEFS==='undefined'?(()=>({})):BASEFS;if(typeof VARS!=='undefined'){_C.forEach(c=>{const v=VARS[c.id];if(v){c.vs=(c.vs||[]).concat(v.d||[]);c.rvs=(c.rvs||[]).concat(v.r||[])}});_M.forEach(m=>{const v=VARS[m.id];if(v)m.vs=(m.vs||[]).concat(v.d||v)})}const RCARDS=_C.map(c=>{const g=(RV.d17&&RV.d17[c.id])||c.rv;if(!g)throw new Error('missing review variant d17:'+c.id);return{...c,gen:g,vs:c.rvs||[]}});return{DAY,CARDS:_C,MCQ:_M,SCEN:_S,BASEFS:_B,RCARDS,EXAM:typeof EXAM==='undefined'?null:EXAM,LESSON:typeof LESSON==='undefined'?null:LESSON,TK:typeof TK==='undefined'?null:TK,LCARDS:typeof LCARDS==='undefined'?null:LCARDS,PROJECT:typeof PROJECT==='undefined'?null:PROJECT}})()},
@@ -3155,15 +3369,24 @@ const SCEN=[];
 const DAY={key:"clf-day19",label:"Day 19",kind:"concept",next:"Day 20, practice exam 1"};
 const DS=[["Serverless ETL and a central data catalog (crawlers find schemas)",["glue","aws glue"],"AWS Glue"],["Query files in S3 with standard SQL, pay per data scanned",["athena","amazon athena"],"Amazon Athena"],
  ["Managed Hadoop and Spark clusters for big data processing",["emr","amazon emr"],"Amazon EMR"],["Collect and process streaming data in real time",["kinesis","amazon kinesis","kinesis data streams"],"Amazon Kinesis"],
- ["Business intelligence dashboards",["quicksight","amazon quicksight"],"Amazon QuickSight"],["Build and govern a data lake with fine-grained permissions",["lake formation","aws lake formation"],"AWS Lake Formation"],
+ ["Business intelligence dashboards",["quicksight","amazon quicksight","quick sight","amazon quick sight","aws quick sight"],"Amazon QuickSight (now AWS Quick Sight)"],["Build and govern a data lake with fine-grained permissions",["lake formation","aws lake formation"],"AWS Lake Formation"],
  ["Message queue that decouples producers and consumers",["sqs","amazon sqs"],"Amazon SQS"],["Publish one message to many subscribers (email, SMS, Lambda)",["sns","amazon sns"],"Amazon SNS"],
  ["Event bus that routes events between services on rules or schedules",["eventbridge","amazon eventbridge"],"Amazon EventBridge"],["Migrate databases to AWS with minimal downtime",["dms","database migration service","aws dms"],"AWS Database Migration Service"],
  ["Infrastructure as code with JSON or YAML templates",["cloudformation","aws cloudformation"],"AWS CloudFormation"],["Build, train and deploy machine learning models",["sagemaker","amazon sagemaker","sagemaker ai"],"Amazon SageMaker AI"],
  ["Managed Apache Airflow",["mwaa","amazon mwaa","managed workflows for apache airflow"],"Amazon MWAA"],["Orchestrate steps as a visual state machine",["step functions","aws step functions"],"AWS Step Functions"]];
 const RS=[["Move as-is to EC2 with no changes",["rehost","lift and shift","lift-and-shift"]],["Move to a managed service with small tweaks, like a self-run database to RDS",["replatform","lift tinker and shift"]],["Rewrite the app to be cloud-native, like microservices and serverless",["refactor","re-architect","rearchitect"]],["Switch to a SaaS product instead",["repurchase"]],["Turn it off: nobody uses it",["retire"]],["Leave it where it is for now",["retain"]],["Move VMware workloads to VMware Cloud on AWS",["relocate"]]];
 const CAF=[["Business","aligning cloud investments with business outcomes"],["People","training, culture and organizational change"],["Governance","managing risk, cost and benefits"],["Platform","building the cloud environment and architecture"],["Security","confidentiality, integrity and availability of data"],["Operations","running and supporting cloud services day to day"]];
+const GAI=[["Call foundation models (Claude, Llama, Amazon Nova) through one serverless API to build generative AI apps",["bedrock","amazon bedrock"],"Amazon Bedrock"],
+ ["Generative AI assistant for work: answers questions, writes code, helps in the console",["amazon q","q","q developer","amazon q developer","amazon q business"],"Amazon Q"],
+ ["Build, train and deploy your own machine learning models",["sagemaker","amazon sagemaker","sagemaker ai","amazon sagemaker ai"],"Amazon SageMaker AI"],
+ ["Build chatbots with voice and text conversations",["lex","amazon lex"],"Amazon Lex"],
+ ["Intelligent search over company documents",["kendra","amazon kendra"],"Amazon Kendra"],
+ ["Turn text into lifelike speech",["polly","amazon polly"],"Amazon Polly"],
+ ["Convert speech in recordings to text",["transcribe","amazon transcribe"],"Amazon Transcribe"],
+ ["Add human review to machine learning predictions",["a2i","augmented ai","amazon augmented ai"],"Amazon Augmented AI (A2I)"]];
 const CARDS=[
  {id:"datasvc",t:"val",why:"The AWS data stack: S3 storage, Glue (ETL + catalog), Athena (SQL on S3), EMR (Spark), Kinesis (streaming), Redshift (warehouse), QuickSight (BI).",gen:()=>{const s=pick(DS);return{q:`Which service: ${s[0]}?`,a:s[1],explain:`<code>${s[2]}</code>.`}},rv:()=>{const s=pick(DS);return{q:`The data team needs to "${s[0].toLowerCase()}". Name the AWS service.`,a:s[1]}}},
+ {id:"genai",t:"val",why:"Gen AI on AWS: Bedrock = use ready-made foundation models through an API; SageMaker AI = build and train your own models; Amazon Q = an AI assistant you just use.",gen:()=>{const s=pick(GAI);return{q:`Which AWS service: ${s[0].toLowerCase()}?`,a:s[1],explain:`<code>${s[2]}</code>.`}},rv:()=>{const s=pick(GAI);return{q:`Your team wants to "${s[0].toLowerCase()}". Which AWS service?`,a:s[1]}}},
  {id:"sevenr",t:"val",why:"The 7 Rs of migration: rehost, replatform, refactor, repurchase, retire, retain, relocate.",gen:()=>{const r=pick(RS);return{q:`Migration strategy: ${r[0]}. Which R?`,a:r[1]}},rv:()=>{const r=pick(RS);return{q:`Name the migration R for: ${r[0].toLowerCase()}.`,a:r[1]}}},
  {id:"caf",t:"val",why:"CAF perspectives: Business, People, Governance (business side); Platform, Security, Operations (technical side).",gen:()=>{const c=pick(CAF);return{q:`Which Cloud Adoption Framework perspective focuses on ${c[1]}?`,a:[c[0].toLowerCase()]}},rv:()=>{const c=pick(CAF);return{q:`AWS CAF: the perspective about ${c[1]} is…`,a:[c[0].toLowerCase()]}}},
  {id:"sqssns",t:"val",why:"SQS = queue (one consumer pulls). SNS = pub/sub (push to many). EventBridge = event routing and schedules.",gen:()=>pick([{q:"Buffer file-processing jobs so workers pull them at their own pace. Service?",a:["sqs","amazon sqs"]},{q:"When a load fails, send email and SMS to the on-call team at once. Service?",a:["sns","amazon sns"]}]),
@@ -3195,6 +3418,10 @@ const MCQ=[
  {id:"d-textract",gen:()=>({q:"Extract fields from scanned mortgage application PDFs?",right:"Amazon Textract",wrong:["Amazon Comprehend","Amazon Polly","Amazon Lex"],why:"Textract reads text, forms and tables from documents."})},
  {id:"d-mwaa",gen:()=>({q:"Run Apache Airflow without managing its servers on AWS?",right:"Amazon MWAA",wrong:["AWS Step Functions","AWS Glue crawlers","Amazon EMR"],why:"Managed Workflows for Apache Airflow (Week 15 topic)."})},
  {id:"d-lake",gen:()=>({q:"Centrally manage fine-grained access to tables in an S3 data lake?",right:"AWS Lake Formation",wrong:["Amazon Macie","AWS Shield","Amazon Route 53"],why:"Lake Formation layers permissions on the Glue catalog."})},
+ {id:"d-bedrock",gen:()=>({q:"A team wants to summarize loan documents with a large language model without training or hosting a model. Which service?",right:"Amazon Bedrock",wrong:["Amazon SageMaker AI","Amazon Comprehend","Amazon Rekognition"],why:"Bedrock gives API access to pretrained foundation models. SageMaker AI is for building and training your own."})},
+ {id:"d-q",gen:()=>({q:"Which service is a generative AI assistant that helps developers write code and answer AWS questions?",right:"Amazon Q Developer",wrong:["Amazon Lex","Amazon Kendra","AWS Copilot"],why:"Amazon Q Developer (formerly CodeWhisperer) is the coding assistant; Amazon Q Business answers questions over company data."})},
+ {id:"d-fm",gen:()=>({q:"What is a foundation model?",right:"A large model pretrained on broad data that can be adapted to many tasks",wrong:["A model you must train from scratch for each task","A database of labeled training data","A rule-based chatbot"],why:"Foundation models (like Claude or Amazon Nova) are pretrained once and reused through prompting, RAG or fine-tuning."})},
+ {id:"d-rag",gen:()=>({q:"A chatbot must answer from the company's own policy documents without retraining the model. Which technique fits?",right:"Retrieval augmented generation (RAG)",wrong:["Training a new model from scratch","Increasing the model temperature","Reserved Instances"],why:"RAG retrieves relevant documents (Bedrock Knowledge Bases, Kendra) and passes them to the model with the question."})},
  {id:"d-wa",gen:()=>({q:"Which tool reviews your workloads against the six pillars?",right:"AWS Well-Architected Tool",wrong:["AWS Trusted Advisor only","AWS Artifact","AWS Config"],why:"A free console tool with question-based reviews."})}
 ];
 const TK=[
@@ -3213,9 +3440,9 @@ const TK=[
        {q:"Which CAF perspective covers retraining the reporting team on the new stack?",right:"People",wrong:["Platform","Operations","Security"],why:"Training and culture."}],
    pro:"Migration questions are about matching each workload to an R. Data engineers often get pulled into the database parts of these projects."})}
 ];
-const LESSON={title:"Cloud Practitioner 4: data, analytics, migration and operations",intro:"The last content day before the practice exams. It's also the most relevant to your career: the AWS data services (Glue, Athena, EMR, Kinesis, Redshift) show up again in Week 14 and on the Data Engineer Associate exam. Plus migration strategies, the Cloud Adoption Framework, and operations tools.",
+const LESSON={title:"Cloud Practitioner 4: data, analytics, migration and operations",intro:"The last content day before the practice exams. It's also the most relevant to your career: the AWS data services (Glue, Athena, EMR, Kinesis, Redshift) show up again in Week 14 and on the Data Engineer Associate exam. Plus migration strategies, the Cloud Adoption Framework, operations tools, and generative AI on AWS (Bedrock, Amazon Q, RAG).",
  sections:[
-  {h:"The AWS data and analytics stack",what:"<b>S3</b> stores the data lake. <b>Glue</b>: serverless ETL plus the Data Catalog (crawlers find schemas). <b>Athena</b>: SQL on S3, pay per scan. <b>EMR</b>: managed Spark/Hadoop. <b>Kinesis</b>: streaming ingestion. <b>Redshift</b>: warehouse. <b>QuickSight</b>: dashboards. <b>Lake Formation</b>: data lake permissions. <b>MWAA</b>: managed Airflow; <b>Step Functions</b>: workflow state machines.",
+  {h:"The AWS data and analytics stack",what:"<b>S3</b> stores the data lake. <b>Glue</b>: serverless ETL plus the Data Catalog (crawlers find schemas). <b>Athena</b>: SQL on S3, pay per scan. <b>EMR</b>: managed Spark/Hadoop. <b>Kinesis</b>: streaming ingestion. <b>Redshift</b>: warehouse. <b>QuickSight</b>: dashboards (renamed Quick Sight inside AWS Quick in 2025 and 2026; the exam still says QuickSight). <b>Lake Formation</b>: data lake permissions. <b>MWAA</b>: managed Airflow; <b>Step Functions</b>: workflow state machines.",
    when:["Designing a pipeline on AWS.","Choosing between Athena and Redshift."],why:"These are your job's AWS services. Expect them in DE interviews and on DEA-C01.",
    ex:[{case:"Analysts want occasional SQL over raw S3 files.",answer:"Glue crawler to catalog, Athena to query.",note:""},{case:"Real-time payment events need processing within seconds.",answer:"Kinesis.",note:""}],
    mistakes:["Athena vs Redshift: Athena for ad hoc on S3; Redshift for heavy, frequent analytics."],
@@ -3233,10 +3460,15 @@ const LESSON={title:"Cloud Practitioner 4: data, analytics, migration and operat
   {h:"Operations: IaC and management",what:"<b>CloudFormation</b>: infrastructure as code in templates. <b>Systems Manager</b>: patching, run commands, Parameter Store. <b>Elastic Beanstalk</b>: deploy apps without managing infrastructure. <b>Well-Architected Tool</b>: reviews. AI services: SageMaker AI (build ML), Comprehend (text), Textract (documents), Rekognition (images).",
    when:["Recreating environments reliably.","Managing many instances."],why:"Infrastructure as code is part of Project 2 (Terraform). The idea is the same.",
    ex:[{case:"Recreate the whole data stack in a new account.",answer:"CloudFormation (or Terraform) templates.",note:""}],mistakes:["Config vs CloudFormation: Config checks configurations; CloudFormation creates resources."],
-   practice:[{q:"AWS service for infrastructure as code templates?",val:["cloudformation","aws cloudformation"],hint:"Forms the cloud."},{q:"Extract fields from scanned loan documents?",val:["textract","amazon textract"],hint:"Extracts text."}]}
+   practice:[{q:"AWS service for infrastructure as code templates?",val:["cloudformation","aws cloudformation"],hint:"Forms the cloud."},{q:"Extract fields from scanned loan documents?",val:["textract","amazon textract"],hint:"Extracts text."}]},
+  {h:"Generative AI on AWS",what:"A <b>foundation model</b> (FM) is a large model pretrained on broad data that you reuse for many tasks; a <b>large language model</b> (LLM) is an FM for text. <b>Amazon Bedrock</b>: one serverless API to many FMs (Anthropic Claude, Meta Llama, Amazon Nova), plus Knowledge Bases for <b>RAG</b> (feed your own documents at question time), Guardrails and Agents. <b>Amazon Q</b>: ready-made assistant (Q Developer for code and the console, Q Business over company data). <b>SageMaker AI</b>: build, train and deploy your own models. Responsible AI: watch for bias, hallucinations and leaking private data; keep a human in the loop for high-stakes decisions (Augmented AI).",
+   when:["Pulling fields out of loan documents with an LLM and checking them with SQL (your Project 3).","Answering 'which AI service' questions on the exam.","Talking about AI tools in interviews without overclaiming."],why:"AI shows up on the Cloud Practitioner exam and in 4 of 6 NY data postings you reviewed. Data engineers feed these models clean data and test their output, which is QA work.",
+   ex:[{case:"Summarize call transcripts with Claude, no model training.",answer:"Amazon Bedrock.",note:"Use SageMaker AI only when you need a custom model."},{case:"A chatbot must answer from 400 internal policy PDFs.",answer:"RAG with Bedrock Knowledge Bases (or Kendra for search).",note:"Cheaper and fresher than retraining."}],
+   mistakes:["Bedrock vs SageMaker AI: use a model vs build a model.","Amazon Q is an assistant you use, not a model API you build on.","Treating LLM output as correct: validate it like any other data feed."],
+   practice:[{q:"Service for API access to foundation models like Claude?",val:["bedrock","amazon bedrock"],hint:"The bed of models."},{q:"Technique that gives a model your own documents at question time (3 letters)?",val:["rag","retrieval augmented generation"],hint:"Retrieval augmented..."}]}
  ],
- cheat:[["S3 · Glue · Athena · EMR · Kinesis · Redshift · QuickSight","lake · ETL+catalog · SQL on S3 · Spark · streaming · warehouse · BI"],["Lake Formation · MWAA · Step Functions","lake permissions · Airflow · state machines"],["SQS · SNS · EventBridge","queue · fan-out · events and schedules"],["7 Rs","rehost · replatform · refactor · repurchase · retire · retain · relocate"],["DMS + SCT · Snow · DataSync","databases · offline bulk · online files"],["CAF","Business · People · Governance · Platform · Security · Operations"],["CloudFormation · Systems Manager","IaC · fleet operations"],["SageMaker AI · Comprehend · Textract · Rekognition","ML · text · documents · images"]]};
-const LCARDS=[["datasvc"],["sqssns"],["sevenr","caf"],["datasvc"]];
+ cheat:[["S3 · Glue · Athena · EMR · Kinesis · Redshift · QuickSight","lake · ETL+catalog · SQL on S3 · Spark · streaming · warehouse · BI"],["Lake Formation · MWAA · Step Functions","lake permissions · Airflow · state machines"],["SQS · SNS · EventBridge","queue · fan-out · events and schedules"],["7 Rs","rehost · replatform · refactor · repurchase · retire · retain · relocate"],["DMS + SCT · Snow · DataSync","databases · offline bulk · online files"],["CAF","Business · People · Governance · Platform · Security · Operations"],["CloudFormation · Systems Manager","IaC · fleet operations"],["SageMaker AI · Comprehend · Textract · Rekognition","ML · text · documents · images"],["Bedrock · Amazon Q · RAG","use FMs by API · AI assistant · answer from your own docs"]]};
+const LCARDS=[["datasvc"],["sqssns"],["sevenr","caf"],["datasvc"],["genai"]];
 
 const _S=typeof SCEN==='undefined'?[]:SCEN,_M=typeof MCQ==='undefined'?[]:MCQ,_C=typeof CARDS==='undefined'?[]:CARDS,_B=typeof BASEFS==='undefined'?(()=>({})):BASEFS;if(typeof VARS!=='undefined'){_C.forEach(c=>{const v=VARS[c.id];if(v){c.vs=(c.vs||[]).concat(v.d||[]);c.rvs=(c.rvs||[]).concat(v.r||[])}});_M.forEach(m=>{const v=VARS[m.id];if(v)m.vs=(m.vs||[]).concat(v.d||v)})}const RCARDS=_C.map(c=>{const g=(RV.d19&&RV.d19[c.id])||c.rv;if(!g)throw new Error('missing review variant d19:'+c.id);return{...c,gen:g,vs:c.rvs||[]}});return{DAY,CARDS:_C,MCQ:_M,SCEN:_S,BASEFS:_B,RCARDS,EXAM:typeof EXAM==='undefined'?null:EXAM,LESSON:typeof LESSON==='undefined'?null:LESSON,TK:typeof TK==='undefined'?null:TK,LCARDS:typeof LCARDS==='undefined'?null:LCARDS,PROJECT:typeof PROJECT==='undefined'?null:PROJECT}})()},
 {n:20,...(()=>{
@@ -3250,7 +3482,7 @@ const MCQ=[
  {id:"x-region-iam",gen:()=>({q:"Which service is global rather than Regional?",right:"IAM",wrong:["Amazon EC2","Amazon RDS","Amazon EBS"],why:"IAM users, groups, roles and policies apply across all Regions."})},
  {id:"x-sr-lambda",gen:()=>({q:"With AWS Lambda, which is the customer's responsibility?",right:"The function code and its IAM permissions",wrong:["Patching the underlying OS","Scaling the servers","Physical security"],why:"Serverless shifts almost everything below the code to AWS."})},
  {id:"x-pay",gen:()=>({q:"Which is NOT an AWS pricing principle?",right:"Pay more per unit as you use more",wrong:["Pay as you go","Save when you commit","Pay less by using more (volume discounts)"],why:"The opposite: unit prices drop with volume."})},
- {id:"x-ta-free",gen:()=>({q:"Which support plans unlock the full set of Trusted Advisor checks?",right:"Business, Enterprise On-Ramp and Enterprise",wrong:["Basic only","Developer and above","All plans equally"],why:"Basic and Developer get only core checks."})},
+ {id:"x-ta-free",gen:()=>({q:"Which support plans unlock the full set of Trusted Advisor checks?",right:"Business Support+, Enterprise and Unified Operations",wrong:["Basic only","Every plan, including Basic","Only Unified Operations"],why:"Basic gets core checks only. Every paid plan gets the full set; Enterprise and Unified Operations add Trusted Advisor Priority."})},
  {id:"x-acct",gen:()=>({q:"Best practice for separating dev, test and prod on AWS?",right:"Separate AWS accounts managed with AWS Organizations",wrong:["One account with different IAM users","Separate Regions in one account","Separate S3 buckets only"],why:"Accounts are the strongest isolation boundary."})},
  {id:"x-mfa-root",gen:()=>({q:"Which task requires the root user?",right:"Changing the account's support plan or closing the account",wrong:["Creating an S3 bucket","Launching an EC2 instance","Creating an IAM user"],why:"A short list of account-level tasks needs root. Everything else should use IAM identities."})},
  {id:"x-encrypt",gen:()=>({q:"Data encrypted while moving between your app and RDS is encryption…",right:"In transit",wrong:["At rest","At the edge","In storage"],why:"TLS/SSL protects data in transit."})},
@@ -3268,7 +3500,7 @@ const LESSON={title:"Practice exam 1: strategy and the scored test",intro:"Today
    when:["Unsure questions."],why:"Most people who fail run out of time or second-guess right answers.",
    ex:[{case:"Options: CloudWatch, CloudTrail, Config, Inspector for 'who deleted the bucket'.",answer:"Cross out CloudWatch (metrics), Config (configuration), Inspector (vulnerabilities): CloudTrail.",note:""}],
    mistakes:["Changing a first answer without a clear reason."],
-   practice:[{q:"Service that checks resource configurations against rules continuously?",val:["config","aws config"],hint:"Configuration."},{q:"Support plan with 24/7 phone support at the lowest cost for production?",val:["business"],hint:"Not Developer."}]}
+   practice:[{q:"Service that checks resource configurations against rules continuously?",val:["config","aws config"],hint:"Configuration."},{q:"Support plan with 24/7 phone support at the lowest cost for production?",val:["business support+","business support plus","business+","business plus","business support","business"],hint:"Business, with a plus."}]}
  ],
  cheat:[["Keyword → service","audit=CloudTrail · metrics=CloudWatch · config=Config · threats=GuardDuty · PII=Macie · keys=KMS · reports=Artifact"],["Cost","estimate=Calculator · past=Cost Explorer · alert=Budgets · advice=Trusted Advisor"],["Watch for","NOT · LEAST · MOST cost-effective"],["Pace","~80 s per question, flag and return, never blank"]]};
 
@@ -3383,7 +3615,7 @@ const CARDS=[];
 const MCQ=[];
 const SCEN=[];
 const DAY={key:"project-day25",label:"Day 25",kind:"concept",next:"Week 5, ETL testing"};
-const PROJECT={"title": "HMDA on S3 and Athena: query the data without a database server", "repo": "hmda-s3-athena", "time": "about 2 hrs", "goal": "The day after your Cloud Practitioner exam, put the same HMDA file in Amazon S3, define a table over it in Athena, run your Week 2 reports in the cloud, and reconcile the counts with PostgreSQL.", "why": "Files in S3 queried with SQL is how most data lakes start, and Athena shows up in the AWS Data Engineer exam. Reconciling cloud counts against your local database is the same check a data QA runs after every migration.", "youGet": ["A third public repo with the Athena table DDL, queries and a reconciliation table", "A real AWS setup with a budget alert, done safely"], "data": "Your <code>data\\hmda_lar.csv</code> from Week 2. Athena charges about $5 per terabyte scanned (10 MB minimum per query), so this costs pennies. Set the budget alert first anyway.", "tickets": [{"id": "t1", "key": "PRJ-1", "title": "Make your AWS account safe", "desc": "<ol><li>Turn on MFA for the root user.</li><li>Create an admin user in IAM Identity Center (or an IAM user) and use it from now on, not root.</li><li>In Billing, create a monthly cost budget of $5 with an email alert.</li></ol>", "accept": ["Root has MFA", "You're signed in as a non-root admin", "A $5 budget alert exists"]}, {"id": "t2", "key": "PRJ-2", "title": "Upload the file to S3", "desc": "<p>Create a bucket in us-east-1 with Block Public Access on (the default), e.g. <code>hmda-sway-2026</code> (names are global, so add something unique). Upload <code>hmda_lar.csv</code> into a folder <code>hmda/lar/</code>. Athena reads every file in a folder, so that folder must hold only this file.</p>", "accept": ["<code>s3://your-bucket/hmda/lar/hmda_lar.csv</code> exists", "Block Public Access is on"]}, {"id": "t3", "key": "PRJ-3", "title": "Create the Athena table", "desc": "<p>In Athena, set the query result location to <code>s3://your-bucket/athena-results/</code> (Settings). Then run the DDL below. OpenCSVSerde reads every column as a string and handles the quotes PowerShell added, so you cast in your queries.</p>", "code": [{"label": "Athena DDL (save as sql/01_create_table.sql)", "c": "CREATE DATABASE IF NOT EXISTS hmda;\n\nCREATE EXTERNAL TABLE hmda.hmda_lar (\n  activity_year string, lei string, county_code string, census_tract string,\n  action_taken string, loan_type string, loan_purpose string, lien_status string,\n  occupancy_type string, loan_amount string, interest_rate string,\n  property_value string, income string, debt_to_income_ratio string\n)\nROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'\nWITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '\"')\nLOCATION 's3://your-bucket/hmda/lar/'\nTBLPROPERTIES ('skip.header.line.count' = '1');"}], "accept": ["<code>SELECT * FROM hmda.hmda_lar LIMIT 10</code> returns rows in Athena"]}, {"id": "t4", "key": "PRJ-4", "title": "Reconcile Athena against PostgreSQL", "desc": "<p>Run the same count by county in both places. In Athena every column is a string, which is fine for grouping. Put both results side by side in the README: they must match exactly.</p>", "sql": {"task": "Columns: <code>county_code</code>, <code>applications</code> (count). One row per county.", "a": ["SELECT county_code, COUNT(*) AS applications FROM hmda_lar GROUP BY county_code"]}, "accept": ["Athena and PostgreSQL counts match for both counties (table in the README)"]}, {"id": "t5", "key": "PRJ-5", "title": "Run a Week 2 report in Athena", "desc": "<p>Port Report 2 (origination rate by loan type). Strings need a cast before math. Note the \"Data scanned\" figure Athena shows under the result.</p>", "code": [{"label": "Athena (save as sql/02_loan_type.sql)", "c": "SELECT loan_type,\n       COUNT(*) AS applications,\n       SUM(CASE WHEN action_taken = '1' THEN 1 ELSE 0 END) AS originated,\n       ROUND(100.0 * SUM(CASE WHEN action_taken = '1' THEN 1 ELSE 0 END) / COUNT(*), 1) AS origination_rate_pct,\n       ROUND(AVG(CASE WHEN action_taken = '1' THEN CAST(loan_amount AS double) END), 0) AS avg_originated_amount\nFROM hmda.hmda_lar\nGROUP BY loan_type\nORDER BY loan_type;"}], "accept": ["The numbers match your Week 2 results file", "README notes the data scanned and what the query cost (bytes x $5 per TB)"]}, {"id": "t6", "key": "PRJ-6", "title": "README, push, and decide on cleanup", "desc": "<p>README: a one-line architecture (CSV on PC, then S3, then Athena), the DDL, the reconciliation table, cost notes, and a screenshot of a query result. Keep the bucket for Week 14 or delete it, your choice: storage for one small file is a few cents a month.</p>", "code": [{"label": "PowerShell", "c": "cd $HOME\\projects\ngit clone https://github.com/YOUR-NAME/hmda-s3-athena.git\ncd hmda-s3-athena\nmkdir sql\n# save the DDL and queries into sql/, add README.md and the screenshot\ngit add .\ngit commit -m \"Add S3 and Athena setup with reconciliation\"\ngit push"}], "accept": ["README has the architecture line, reconciliation table and cost notes", "The repo is public"]}]};
+const PROJECT={"title": "HMDA on S3 and Athena: query the data without a database server", "repo": "hmda-s3-athena", "time": "about 2 hrs", "goal": "The day after your Cloud Practitioner exam, put the same HMDA file in Amazon S3, define a table over it in Athena, run your Week 2 reports in the cloud, and reconcile the counts with PostgreSQL.", "why": "Files in S3 queried with SQL is how most data lakes start, and Athena shows up in the AWS Data Engineer exam. Reconciling cloud counts against your local database is the same check a data QA runs after every migration.", "youGet": ["A third public repo with the Athena table DDL, queries and a reconciliation table", "A real AWS setup with a budget alert, done safely"], "data": "Your <code>data\\hmda_lar.csv</code> from Week 2. Athena charges about $5 per terabyte scanned (10 MB minimum per query), so this costs pennies. Set the budget alert first anyway.", "tickets": [{"id": "t1", "key": "PRJ-1", "title": "Make your AWS account safe", "desc": "<ol><li>Turn on MFA for the root user.</li><li>Create an admin user in IAM Identity Center (or an IAM user) and use it from now on, not root.</li><li>In Billing, create a monthly cost budget of $5 with an email alert.</li></ol><p>New account? Accounts opened since July 15, 2025 choose a <b>Free plan</b> (no charges, up to $200 in credits, ends after 6 months) or a <b>Paid plan</b>. The Free plan is the safe pick for this project; if a service is blocked on it, upgrade and the unused credits carry over.</p>", "accept": ["Root has MFA", "You're signed in as a non-root admin", "A $5 budget alert exists"]}, {"id": "t2", "key": "PRJ-2", "title": "Upload the file to S3", "desc": "<p>Create a bucket in us-east-1 with Block Public Access on (the default), e.g. <code>hmda-sway-2026</code> (names are global, so add something unique). Upload <code>hmda_lar.csv</code> into a folder <code>hmda/lar/</code>. Athena reads every file in a folder, so that folder must hold only this file.</p>", "accept": ["<code>s3://your-bucket/hmda/lar/hmda_lar.csv</code> exists", "Block Public Access is on"]}, {"id": "t3", "key": "PRJ-3", "title": "Create the Athena table", "desc": "<p>In Athena, set the query result location to <code>s3://your-bucket/athena-results/</code> (Settings). Then run the DDL below. OpenCSVSerde reads every column as a string and handles the quotes PowerShell added, so you cast in your queries.</p>", "code": [{"label": "Athena DDL (save as sql/01_create_table.sql)", "c": "CREATE DATABASE IF NOT EXISTS hmda;\n\nCREATE EXTERNAL TABLE hmda.hmda_lar (\n  activity_year string, lei string, county_code string, census_tract string,\n  action_taken string, loan_type string, loan_purpose string, lien_status string,\n  occupancy_type string, loan_amount string, interest_rate string,\n  property_value string, income string, debt_to_income_ratio string\n)\nROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'\nWITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '\"')\nLOCATION 's3://your-bucket/hmda/lar/'\nTBLPROPERTIES ('skip.header.line.count' = '1');"}], "accept": ["<code>SELECT * FROM hmda.hmda_lar LIMIT 10</code> returns rows in Athena"]}, {"id": "t4", "key": "PRJ-4", "title": "Reconcile Athena against PostgreSQL", "desc": "<p>Run the same count by county in both places. In Athena every column is a string, which is fine for grouping. Put both results side by side in the README: they must match exactly.</p>", "sql": {"task": "Columns: <code>county_code</code>, <code>applications</code> (count). One row per county.", "a": ["SELECT county_code, COUNT(*) AS applications FROM hmda_lar GROUP BY county_code"]}, "accept": ["Athena and PostgreSQL counts match for both counties (table in the README)"]}, {"id": "t5", "key": "PRJ-5", "title": "Run a Week 2 report in Athena", "desc": "<p>Port Report 2 (origination rate by loan type). Strings need a cast before math. Note the \"Data scanned\" figure Athena shows under the result.</p>", "code": [{"label": "Athena (save as sql/02_loan_type.sql)", "c": "SELECT loan_type,\n       COUNT(*) AS applications,\n       SUM(CASE WHEN action_taken = '1' THEN 1 ELSE 0 END) AS originated,\n       ROUND(100.0 * SUM(CASE WHEN action_taken = '1' THEN 1 ELSE 0 END) / COUNT(*), 1) AS origination_rate_pct,\n       ROUND(AVG(CASE WHEN action_taken = '1' THEN CAST(loan_amount AS double) END), 0) AS avg_originated_amount\nFROM hmda.hmda_lar\nGROUP BY loan_type\nORDER BY loan_type;"}], "accept": ["The numbers match your Week 2 results file", "README notes the data scanned and what the query cost (bytes x $5 per TB)"]}, {"id": "t6", "key": "PRJ-6", "title": "README, push, and decide on cleanup", "desc": "<p>README: a one-line architecture (CSV on PC, then S3, then Athena), the DDL, the reconciliation table, cost notes, and a screenshot of a query result. Keep the bucket for Week 14 or delete it, your choice: storage for one small file is a few cents a month.</p>", "code": [{"label": "PowerShell", "c": "cd $HOME\\projects\ngit clone https://github.com/YOUR-NAME/hmda-s3-athena.git\ncd hmda-s3-athena\nmkdir sql\n# save the DDL and queries into sql/, add README.md and the screenshot\ngit add .\ngit commit -m \"Add S3 and Athena setup with reconciliation\"\ngit push"}], "accept": ["README has the architecture line, reconciliation table and cost notes", "The repo is public"]}]};
 
 const _S=typeof SCEN==='undefined'?[]:SCEN,_M=typeof MCQ==='undefined'?[]:MCQ,_C=typeof CARDS==='undefined'?[]:CARDS,_B=typeof BASEFS==='undefined'?(()=>({})):BASEFS;if(typeof VARS!=='undefined'){_C.forEach(c=>{const v=VARS[c.id];if(v){c.vs=(c.vs||[]).concat(v.d||[]);c.rvs=(c.rvs||[]).concat(v.r||[])}});_M.forEach(m=>{const v=VARS[m.id];if(v)m.vs=(m.vs||[]).concat(v.d||v)})}const RCARDS=_C.map(c=>{const g=(RV.d25&&RV.d25[c.id])||c.rv;if(!g)throw new Error('missing review variant d25:'+c.id);return{...c,gen:g,vs:c.rvs||[]}});return{DAY,CARDS:_C,MCQ:_M,SCEN:_S,BASEFS:_B,RCARDS,EXAM:typeof EXAM==='undefined'?null:EXAM,LESSON:typeof LESSON==='undefined'?null:LESSON,TK:typeof TK==='undefined'?null:TK,LCARDS:typeof LCARDS==='undefined'?null:LCARDS,PROJECT:typeof PROJECT==='undefined'?null:PROJECT}})()}];
 
@@ -4709,7 +4941,7 @@ const COURSE=[
  {n:24,w:4,title:"Exam day: Cloud Practitioner",topic:"Light warm-up, exam-day checklist",date:"2027-01-16"},
  {n:25,w:4,title:"Week 4 project: HMDA on S3 and Athena",topic:"Put the data in the cloud and query it without a database server",date:"2027-01-17"}];
 const WEEK1=COURSE;const PVBASE=3;
-const WEEKS=[[1,"Linux: skipped (not needed for data roles; SQL starts Week 2)","2026-10-26","None"],[2,"SQL core, Git, start Cloud Practitioner (restarted Dec 12)","2026-12-12","hmda-sql-report: load Dallas-area HMDA data into PostgreSQL and publish a 4-query report"],[3,"Advanced SQL, Cloud Practitioner services","2026-12-21","hmda-lender-rankings: top lenders per county, market share and rankings with window functions"],[4,"Cloud Practitioner exam Sat Jan 16 · monthly test","2027-01-04","hmda-s3-athena: the same data on S3, queried with Athena, counts reconciled to PostgreSQL"],[5,"ETL testing + QA job skills: reconciliation SQL, mapping docs, defects with SQL evidence, Informatica/SSIS/Control-M concepts","2027-01-18","hmda-etl-reconciliation: test a load with planted defects (counts, sums, EXCEPT, nulls), mapping doc, defects as GitHub Issues"],[6,"Python from zero: install, run scripts, variables, types, if/else, loops, lists, dictionaries","2027-01-25","hmda-python-basics: plain Python reads the HMDA CSV and summarizes it by county"],[7,"Python core: functions, modules, errors, files (CSV, JSON, fixed width, Parquet intro), venv and pip","2027-02-01","hmda-python-loader: download, clean and load the CSV, write Parquet, with logging"],[8,"Python for data: pandas, requests, SQLAlchemy, pytest · monthly test","2027-02-08","hmda-api-tests: pull from the HMDA API with requests, check it with pandas, a pytest suite"],[9,"Data modeling and warehousing: star schema, SCD (light week)","2027-02-15","hmda-star-schema: fact and dimension tables with a type 2 lender dimension"],[10,"Project 1 with Great Expectations + GitHub Actions CI, resume, apply for data QA roles","2027-02-22","hmda-quality-ci (Project 1): GitHub Actions runs pytest and Great Expectations on every push"],[11,"Snowflake","2027-03-01","hmda-snowflake: stage, COPY INTO, API JSON as VARIANT, time travel"],[12,"dbt Fundamentals · monthly test","2027-03-08","hmda-dbt: source, staging and mart models with tests and docs"],[13,"dbt deeper + data observability: incremental models, snapshots, freshness, monitoring","2027-03-15","hmda-dbt-incremental: an incremental model, a snapshot, freshness checks"],[14,"Spark and PySpark on Databricks (Free Edition)","2027-03-22","hmda-pyspark: rebuild a Week 3 report as a PySpark job"],[15,"Databricks deeper: Delta Lake, bronze/silver/gold, Databricks SQL, jobs","2027-03-29","hmda-databricks: bronze, silver and gold Delta tables with data quality checks"],[16,"AWS for data: S3, IAM, Glue, Athena, Lambda, Redshift · monthly test","2027-04-05","hmda-aws-lake: S3 raw zone, Glue crawler, Athena, least-privilege IAM"],[17,"Airflow (with just enough Docker to run it)","2027-04-12","hmda-airflow: a DAG that downloads, loads and tests the data daily"],[18,"Airflow deeper + start Project 2 (spring break Apr 26 to May 15 follows)","2027-04-19","hmda-elt-pipeline, part 1: API to S3 to Snowflake, orchestrated by Airflow"],[19,"Project 2: end-to-end pipeline with CI","2027-05-17","hmda-elt-pipeline, part 2 (Project 2): dbt, tests, alerts, GitHub Actions"],[20,"AWS Data Engineer Associate prep + streaming concepts (Kafka, Kinesis, 1 day) · monthly test","2027-05-24","Full practice exam"],[21,"DEA exam Sat Jun 5, portfolio polish, apply for data engineer roles","2027-05-31","Portfolio polish: READMEs, architecture diagrams, pinned repos"],[22,"Project 3: data quality monitoring + AI for data","2027-06-07","hmda-quality-monitor (Project 3): freshness, volume and schema checks with alerts; LLM document extraction validated with SQL"],[23,"Interview prep + Azure translation (Data Factory, Synapse, ADLS)","2027-06-14","hmda-azure-design: a design doc mapping your pipeline to Azure"],[24,"Final test, applications","2027-06-21","Portfolio page linking every project"]];
+const WEEKS=[[1,"Linux: skipped (not needed for data roles; SQL starts Week 2)","2026-10-26","None"],[2,"SQL core, Git, start Cloud Practitioner (restarted Dec 12)","2026-12-12","hmda-sql-report: load Dallas-area HMDA data into PostgreSQL and publish a 4-query report"],[3,"Advanced SQL, Cloud Practitioner services","2026-12-21","hmda-lender-rankings: top lenders per county, market share and rankings with window functions"],[4,"Cloud Practitioner exam Sat Jan 16 · monthly test","2027-01-04","hmda-s3-athena: the same data on S3, queried with Athena, counts reconciled to PostgreSQL"],[5,"ETL testing + QA job skills: reconciliation SQL, mapping docs, defects with SQL evidence, Informatica/SSIS/Control-M concepts","2027-01-18","hmda-etl-reconciliation: test a load with planted defects (counts, sums, EXCEPT, nulls), mapping doc, defects as GitHub Issues"],[6,"Python from zero: install, run scripts, variables, types, if/else, loops, lists, dictionaries","2027-01-25","hmda-python-basics: plain Python reads the HMDA CSV and summarizes it by county"],[7,"Python core: functions, modules, errors, files (CSV, JSON, fixed width, Parquet intro), venv and pip","2027-02-01","hmda-python-loader: download, clean and load the CSV, write Parquet, with logging"],[8,"Python for data: pandas, requests, SQLAlchemy, pytest · monthly test","2027-02-08","hmda-api-tests: pull from the HMDA API with requests, check it with pandas, a pytest suite"],[9,"Data modeling and warehousing: star schema, SCD (light week)","2027-02-15","hmda-star-schema: fact and dimension tables with a type 2 lender dimension"],[10,"Project 1 with Great Expectations + GitHub Actions CI, resume, apply for data QA roles","2027-02-22","hmda-quality-ci (Project 1): GitHub Actions runs pytest and Great Expectations on every push"],[11,"Snowflake","2027-03-01","hmda-snowflake: stage, COPY INTO, API JSON as VARIANT, time travel"],[12,"dbt Fundamentals · monthly test","2027-03-08","hmda-dbt: source, staging and mart models with tests and docs"],[13,"dbt deeper + data observability: incremental models, snapshots, freshness, monitoring","2027-03-15","hmda-dbt-incremental: an incremental model, a snapshot, freshness checks"],[14,"Spark and PySpark on Databricks (Free Edition)","2027-03-22","hmda-pyspark: rebuild a Week 3 report as a PySpark job"],[15,"Databricks deeper: Delta Lake, bronze/silver/gold, Databricks SQL, jobs","2027-03-29","hmda-databricks: bronze, silver and gold Delta tables with data quality checks"],[16,"AWS for data: S3, IAM, Glue, Athena, Lambda, Redshift · monthly test","2027-04-05","hmda-aws-lake: S3 raw zone, Glue crawler, Athena, least-privilege IAM"],[17,"Airflow (with just enough Docker to run it)","2027-04-12","hmda-airflow: a DAG that downloads, loads and tests the data daily"],[18,"Airflow deeper + start Project 2 (spring break Apr 26 to May 15 follows)","2027-04-19","hmda-elt-pipeline, part 1: API to S3 to Snowflake, orchestrated by Airflow"],[19,"Project 2: end-to-end pipeline with CI","2027-05-17","hmda-elt-pipeline, part 2 (Project 2): dbt, tests, alerts, GitHub Actions"],[20,"AWS Data Engineer Associate prep + streaming concepts (Kafka, Kinesis, 1 day) · monthly test","2027-05-24","Full practice exam"],[21,"DEA exam Sat Jun 5, portfolio polish, apply for data engineer roles","2027-05-31","Portfolio polish: READMEs, architecture diagrams, pinned repos"],[22,"Project 3: data quality monitoring + AI for data","2027-06-07","hmda-quality-monitor (Project 3): freshness, volume and schema checks with alerts; LLM document extraction validated with SQL"],[23,"Interview prep + Azure translation (Data Factory, Microsoft Fabric, ADLS Gen2)","2027-06-14","hmda-azure-design: a design doc mapping your pipeline to Azure"],[24,"Final test, applications","2027-06-21","Portfolio page linking every project"]];
 const TKEYS=["lesson","recall","mc","term","tickets","real","project","exam"];
 const STEPS=[["lesson","Lesson","Learn it with examples and guided practice"],["recall","Recall","Type it from memory until each card is right twice in a row"],["mc","Multiple choice","Check understanding of the concepts"],["term","Lab","Solve realistic tasks hands-on"],["tickets","On-the-job tickets","Fix problems written like real work tickets"],["project","Saturday project","Build it on your PC and push it to GitHub"],["exam","Scored test","Timed and scored like the real thing. Pass to finish the day"]];
 const KIND=n=>(DD[n]&&DD[n].DAY.kind)||"linux";
@@ -5402,7 +5634,7 @@ function renderPyLab(v){const saved=store.get(PYLAB_KEY);const code=saved&&typeo
 syncStart();
 
 /* ---------------- header metro line: the 24-week plan as stations ---------------- */
-const STAGES=[[2,4,"var(--red)","SQL + cloud basics"],[5,10,"var(--amber)","ETL testing + Python"],[11,13,"var(--blue)","Snowflake + dbt"],[14,19,"var(--green)","Spark, AWS, Airflow"],[20,24,"#c9ced8","Cert + job search"]];
+const STAGES=[[2,4,"var(--red)","SQL + cloud basics"],[5,10,"var(--amber)","ETL testing + Python"],[11,13,"var(--blue)","Snowflake + dbt"],[14,19,"var(--green)","Spark, AWS, Airflow"],[20,24,"var(--violet)","Cert + job search"]];
 const GATES={4:"CLF exam",10:"Data QA jobs",21:"DEA exam",24:"DE jobs"};
 function stageOf(w){const s=STAGES.find(s=>w>=s[0]&&w<=s[1]);return s?s[2]:"var(--line)"}
 function weekDone(w){const ds=COURSE.filter(d=>d.w===w);return ds.length>0&&ds.every(d=>G.days[d.n]&&(G.days[d.n].done||G.days[d.n].legacy))}

@@ -1,7 +1,7 @@
 /* Service worker for the offline edition. VERSION changes on every build, so a new deploy re-caches.
    Pyodide (pyodide/*) is not hosted in the repo: it is fetched from the jsdelivr CDN at install and stored
    under the local pyodide/ URL, so the page and worker load it as if it were a local file. */
-const VERSION="1e5dd34682a2";const CORE="academy-core-"+VERSION,RUNTIME="academy-runtime";
+const VERSION="00947d73e052";const CORE="academy-core-"+VERSION,RUNTIME="academy-runtime";
 const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "py-worker.js", "pyodide/pyodide-lock.json", "pyodide/pyodide.asm.js", "pyodide/pyodide.asm.wasm", "pyodide/pyodide.js", "pyodide/python_stdlib.zip"];const PY_CDN="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
 const isPy=p=>p.startsWith("pyodide/");
 async function getOne(c,f){const local=new URL(f,self.registration.scope).href;
